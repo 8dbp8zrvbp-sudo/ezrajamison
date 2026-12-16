@@ -1,0 +1,43 @@
+/* ===== My colors ===== */
+:root {
+  --brand-blue: #2F6FEB;
+  --brand-navy: #1B2A4A;
+}
+
+/* ===== My gradients ===== */
+.gradient-background {
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-navy));
+}
+
+.gradient-text {
+  background: linear-gradient(315deg, var(--brand-blue), var(--brand-navy));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ===== Resume button ===== */
+.btn-primary {
+  --bs-btn-bg: var(--brand-blue);
+  --bs-btn-border-color: var(--brand-blue);
+  --bs-btn-hover-bg: var(--brand-navy);
+  --bs-btn-hover-border-color: var(--brand-navy);
+}
+
+/* ===== Hide the dots around my photo ===== */
+.profile [class^="dots-"] {
+  display: none;
+}
+
+/* ===== Point Bootstrap's own colors at my brand colors =====
+   Bootstrap's helper classes (text-primary, text-secondary, bg-primary)
+   and plain links read these settings, so changing them here recolors
+   every one of those places on every page. */
+:root {
+  --bs-primary: #2F6FEB;
+  --bs-primary-rgb: 47, 111, 235;
+  --bs-secondary: #1B2A4A;
+  --bs-secondary-rgb: 27, 42, 74;
+  --bs-link-color: #2F6FEB;
+  --bs-link-hover-color: #1B2A4A;
+}

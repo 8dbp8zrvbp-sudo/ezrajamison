@@ -3,9 +3,9 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
-        <meta name="author" content="" />
-        <title>Modern Business - Start Bootstrap Template</title>
+        <meta name="description" content="Projects by Ezra Jamison, including the 7-Day Leader and a SQL job postings database." />
+        <meta name="author" content="Ezra Jamison" />
+        <title>Projects | Ezra Jamison</title>
         <!-- Favicon-->
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
         <!-- Custom Google font-->
@@ -16,13 +16,14 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" rel="stylesheet" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/newstyles.css" rel="stylesheet" />
     </head>
     <body class="d-flex flex-column h-100 bg-light">
         <main class="flex-shrink-0">
             <!-- Navigation-->
             <nav class="navbar navbar-expand-lg navbar-light bg-white py-3">
                 <div class="container px-5">
-                    <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Start Bootstrap</span></a>
+                    <a class="navbar-brand" href="index.html"><span class="fw-bolder text-primary">Ezra Jamison</span></a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto mb-2 mb-lg-0 small fw-bolder">
@@ -38,32 +39,181 @@
             <section class="py-5">
                 <div class="container px-5 mb-5">
                     <div class="text-center mb-5">
-                        <h1 class="display-5 fw-bolder mb-0"><span class="text-gradient d-inline">Projects</span></h1>
+                        <h1 class="display-5 fw-bolder mb-0"><span class="gradient-text d-inline">Projects</span></h1>
                     </div>
                     <div class="row gx-5 justify-content-center">
                         <div class="col-lg-11 col-xl-9 col-xxl-8">
-                            <!-- Project Card 1-->
-                            <div class="card overflow-hidden shadow rounded-4 border-0 mb-5">
-                                <div class="card-body p-0">
-                                    <div class="d-flex align-items-center">
-                                        <div class="p-5">
-                                            <h2 class="fw-bolder">Project Name 1</h2>
-                                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius at enim eum illum aperiam placeat esse? Mollitia omnis minima saepe recusandae libero, iste ad asperiores! Explicabo commodi quo itaque! Ipsam!</p>
-                                        </div>
-                                        <img class="img-fluid" src="https://dummyimage.com/300x400/343a40/6c757d" alt="..." />
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Project Card 2-->
+                            <!-- Project: The 7-Day Leader (interactive widget)-->
+                            <!-- ===== The 7-Day Leader widget: paste this whole block into projects.html where you want it to appear ===== -->
+                            <section id="sdl" class="sdl">
+                            <style>
+                              /* Everything is scoped to #sdl so it won't clash with Bootstrap. Change --sdl-accent to your one site color. */
+                              #sdl { --sdl-accent: #1B2A4A; --sdl-line: #e4e4e4; --sdl-soft: #f6f6f4; --sdl-muted: #666;
+                                     font-family: inherit; color: inherit; margin: 0 0 3rem; }
+                              #sdl * { box-sizing: border-box; }
+                              #sdl .sdl-box { border: 0; border-radius: 1rem; padding: 3rem; background: #fff; box-shadow: 0 .5rem 1rem rgba(0,0,0,.15); }
+                              #sdl .sdl-eyebrow { text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; color: var(--sdl-muted); font-weight: 600; margin: 0; }
+                              #sdl h3, #sdl h4 { font-family: inherit; font-weight: 700; line-height: 1.2; margin: 4px 0 8px; }
+                              #sdl h3 { font-size: 1.6rem; }
+                              #sdl h4 { font-size: 1.2rem; }
+                              #sdl p { margin: 0 0 12px; }
+                              #sdl .sdl-lede { color: #333; }
+                              #sdl .sdl-progress { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 22px; align-items: center; }
+                              #sdl .sdl-dot { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--sdl-line); background: #fff;
+                                              font-weight: 600; font-size: .85rem; color: var(--sdl-muted); cursor: pointer; padding: 0; }
+                              #sdl .sdl-dot:hover, #sdl .sdl-dot.cur { border-color: var(--sdl-accent); color: var(--sdl-accent); }
+                              #sdl .sdl-dot.done { background: var(--sdl-accent); border-color: var(--sdl-accent); color: #fff; }
+                              #sdl .sdl-count { margin-left: auto; font-size: .85rem; color: var(--sdl-muted); }
+                              #sdl .sdl-card { border-top: 1px solid var(--sdl-line); padding-top: 20px; }
+                              #sdl .sdl-q { font-weight: 600; margin-top: 16px; }
+                              #sdl .sdl-opts { display: grid; gap: 8px; }
+                              #sdl .sdl-opt { text-align: left; padding: 12px 14px; border: 1px solid var(--sdl-line); background: #fff; border-radius: 6px;
+                                              font: inherit; font-weight: 500; color: inherit; cursor: pointer; }
+                              #sdl .sdl-opt:hover { border-color: var(--sdl-accent); }
+                              #sdl .sdl-opt.on { border-color: var(--sdl-accent); background: var(--sdl-soft); }
+                              #sdl .sdl-ch { margin-top: 18px; padding: 18px; background: var(--sdl-soft); border-left: 3px solid var(--sdl-accent); border-radius: 0 6px 6px 0; }
+                              #sdl .sdl-why { color: var(--sdl-muted); font-size: .95rem; }
+                              #sdl .sdl-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+                              #sdl .sdl-btn { padding: 9px 16px; border-radius: 6px; border: 1px solid var(--sdl-accent); background: var(--sdl-accent);
+                                              color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+                              #sdl .sdl-btn.ghost { background: transparent; color: var(--sdl-accent); }
+                              #sdl .sdl-ok { color: var(--sdl-accent); font-weight: 600; }
+                              #sdl .sdl-nav { display: flex; justify-content: space-between; margin-top: 22px; }
+                              #sdl .sdl-link { background: none; border: 0; padding: 0; color: var(--sdl-accent); font: inherit; font-weight: 600; cursor: pointer; }
+                              #sdl .sdl-link:disabled { color: #bbb; cursor: default; }
+                              #sdl .sdl-finish ul { padding-left: 20px; }
+                              #sdl .sdl-note { font-size: .85rem; color: var(--sdl-muted); margin-top: 12px; }
+                              #sdl .sdl-hide { display: none; }
+                              @media (max-width: 576px) { #sdl .sdl-box { padding: 1.5rem; } }
+                            </style>
+
+                              <div class="sdl-box">
+                                <p class="sdl-eyebrow">Interactive project</p>
+                                <h3>The 7-Day Leader</h3>
+                                <p class="sdl-lede">Seven habits, one small step each. Pick where you want to grow, try the challenge, and check it off. Most change starts smaller than we expect.</p>
+                                <div class="sdl-progress" id="sdl-progress"></div>
+                                <div class="sdl-card" id="sdl-card" aria-live="polite"></div>
+                                <div class="sdl-finish sdl-hide" id="sdl-finish"></div>
+                              </div>
+                              <p class="sdl-note">Inspired by <em>The 7 Habits of Highly Effective People</em> by Stephen R. Covey; the challenges are my own take on each habit. Your progress saves in this browser. <button class="sdl-link" id="sdl-reset">Start over</button></p>
+
+                            <script>
+                            (function () {
+                            const HABITS = [
+                              { name: "Be Proactive",
+                                idea: "You can't control everything that happens, but you always choose your response. Leaders start with what's in their reach.",
+                                question: "Where do you feel most stuck right now?",
+                                options: [
+                                  { label: "Something at work or school feels out of my hands", title: "Find your one lever", task: "Write down the problem, then list one thing about it you do control. Do that one thing before the day ends.", why: "Focusing on what you can move makes the rest feel smaller." },
+                                  { label: "I complain about something more than I'd like to", title: "Trade a complaint for a request", task: "Next time you catch yourself complaining, turn it into a specific ask to the person who can change it.", why: "A request gives the problem somewhere to go." },
+                                  { label: "I wait for permission to start things", title: "Start before you're asked", task: "Pick one small thing you've been waiting on someone else to begin, and take the first step yourself today.", why: "Most people are glad someone finally went first." } ] },
+                              { name: "Begin with the End in Mind",
+                                idea: "Know where you're headed before you choose the road. A clear picture of the end makes daily choices easier.",
+                                question: "What feels least clear to you?",
+                                options: [
+                                  { label: "What I want my life to stand for", title: "Write one sentence", task: "Finish this line in 15 words or fewer: \"I want to be someone who…\" Keep it where you'll see it tomorrow.", why: "One honest sentence beats a perfect mission statement you never write." },
+                                  { label: "Where this semester or year is going", title: "Picture the last day", task: "Imagine the final day of this season. Write three things you'd be proud to have done by then.", why: "Working backward turns a vague hope into a short list." },
+                                  { label: "Why I'm doing a specific task", title: "Name the purpose", task: "Before your next big task, write one line on who it helps and why it matters. Then begin.", why: "Purpose turns a chore into a contribution." } ] },
+                              { name: "Put First Things First",
+                                idea: "The urgent shouts; the important waits quietly. Effective people make room for what matters before the noise fills the day.",
+                                question: "What usually crowds out what matters most?",
+                                options: [
+                                  { label: "My phone and small distractions", title: "Protect one hour", task: "Choose one hour today for your most important work. Put your phone in another room for all of it.", why: "One protected hour often does more than a scattered afternoon." },
+                                  { label: "Other people's requests", title: "Practice a kind no", task: "Say no, or not yet, to one request today that doesn't fit your priorities, and say it warmly.", why: "Every yes spends time you could give to something else." },
+                                  { label: "I'm not sure what's most important", title: "Pick the big three", task: "Tonight, write the three things that would make tomorrow a success. Do the first one before anything else.", why: "A short list decided ahead of time beats a long list decided in the moment." } ] },
+                              { name: "Think Win-Win",
+                                idea: "Most of life isn't a contest. The best agreements leave everyone better off, and look for that from the start.",
+                                question: "Where does this show up for you?",
+                                options: [
+                                  { label: "A disagreement I keep having with someone", title: "Ask what a win looks like", task: "Ask the other person, \"What would a good outcome look like for you?\" Listen before you share yours.", why: "You can't build a shared win without knowing what theirs is." },
+                                  { label: "I tend to compete instead of collaborate", title: "Help a rival succeed", task: "Share a tip, a resource, or genuine credit with someone you usually measure yourself against.", why: "Generosity grows the pie instead of fighting over it." },
+                                  { label: "I give in too easily to keep the peace", title: "Say what you need", task: "In one conversation today, state your own need as clearly and kindly as you state theirs.", why: "A win-win needs two people who both show up." } ] },
+                              { name: "Seek First to Understand, Then to Be Understood",
+                                idea: "Listen to understand, not just to reply. People open up to those who make them feel heard.",
+                                question: "When is listening hardest for you?",
+                                options: [
+                                  { label: "When I already think I know the answer", title: "Ask one more question", task: "In your next conversation, ask one more follow-up question than feels natural before you give advice.", why: "The real issue is often one question deeper." },
+                                  { label: "When I disagree with someone", title: "Say it back first", task: "Before you respond to a view you disagree with, sum it up in your own words until they say, \"Yes, exactly.\"", why: "People listen better once they feel understood." },
+                                  { label: "When I'm busy or distracted", title: "Give full attention", task: "Give one person ten minutes of undivided attention today: phone away, eyes up, no multitasking.", why: "Attention is one of the most generous things you can give." } ] },
+                              { name: "Synergize",
+                                idea: "Together, different people can make something none of them could make alone. Differences are a strength, not a problem.",
+                                question: "How do you usually work with others?",
+                                options: [
+                                  { label: "I'd rather just do it myself", title: "Invite one person in", task: "Ask someone with a different strength to weigh in on something you're working on. Use at least one of their ideas.", why: "Your blind spots are someone else's strengths." },
+                                  { label: "Group work gets stuck on whose idea wins", title: "Look for the third option", task: "When two ideas clash today, ask, \"Is there an option better than both of these?\" and brainstorm for five minutes.", why: "The best answer is often one nobody brought to the room." },
+                                  { label: "I don't speak up in groups", title: "Add your angle", task: "In your next meeting or class discussion, share one idea or question only you would bring.", why: "The group can't build on a perspective it never hears." } ] },
+                              { name: "Sharpen the Saw",
+                                idea: "You can't pour from an empty cup. Renewing your body, mind, heart and spirit keeps everything else working.",
+                                question: "What part of you needs renewing most?",
+                                options: [
+                                  { label: "Body: I'm tired or run down", title: "Move and rest", task: "Take a 20-minute walk today, and go to bed 30 minutes earlier tonight.", why: "Energy is the fuel for every other habit." },
+                                  { label: "Mind: I've stopped learning", title: "Feed your mind", task: "Read 20 pages of something that stretches you, or learn one new thing and teach it to someone.", why: "A growing mind keeps the work interesting." },
+                                  { label: "Heart and spirit: I feel disconnected", title: "Reconnect", task: "Spend 15 quiet minutes in prayer, reflection, or journaling, then reach out to someone you've been meaning to call.", why: "Purpose and people refill what busyness drains." } ] }
+                            ];
+
+                            const KEY = "seven-day-leader-v1";
+                            let s = { current: 0, picks: {}, done: {} };
+                            try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) s = v; } catch (e) {}
+                            const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+                            const $ = id => document.getElementById(id);
+                            const n = () => Object.keys(s.done).length;
+
+                            function progress() {
+                              $("sdl-progress").innerHTML = HABITS.map((h, i) =>
+                                `<button class="sdl-dot${s.done[i] ? " done" : ""}${i === s.current ? " cur" : ""}" data-i="${i}" title="${h.name}" aria-label="Habit ${i + 1}: ${h.name}">${i + 1}</button>`
+                              ).join("") + `<span class="sdl-count">${n()} of 7 done</span>`;
+                              $("sdl-progress").querySelectorAll(".sdl-dot").forEach(b => b.onclick = () => { s.current = +b.dataset.i; save(); render(); });
+                            }
+
+                            function card() {
+                              const i = s.current, h = HABITS[i], p = s.picks[i];
+                              let html = `<p class="sdl-eyebrow">Habit ${i + 1} of 7</p><h4>${h.name}</h4><p>${h.idea}</p>
+                                <p class="sdl-q">${h.question}</p>
+                                <div class="sdl-opts">${h.options.map((o, j) => `<button class="sdl-opt${p === j ? " on" : ""}" data-j="${j}">${o.label}</button>`).join("")}</div>`;
+                              if (p !== undefined) {
+                                const o = h.options[p];
+                                html += `<div class="sdl-ch"><p class="sdl-eyebrow">Today's challenge</p><h4>${o.title}</h4><p>${o.task}</p><p class="sdl-why">${o.why}</p>
+                                  <div class="sdl-row">${s.done[i] ? `<span class="sdl-ok">✓ Done. Nice work.</span><button class="sdl-btn ghost" id="sdl-undo">Undo</button>`
+                                                                   : `<button class="sdl-btn" id="sdl-did">I did it</button>`}</div></div>`;
+                              }
+                              html += `<div class="sdl-nav"><button class="sdl-link" id="sdl-prev" ${i === 0 ? "disabled" : ""}>← Previous</button>
+                                <button class="sdl-link" id="sdl-next" ${i === 6 ? "disabled" : ""}>Next habit →</button></div>`;
+                              $("sdl-card").innerHTML = html;
+                              $("sdl-card").querySelectorAll(".sdl-opt").forEach(b => b.onclick = () => { s.picks[i] = +b.dataset.j; save(); card(); });
+                              $("sdl-prev").onclick = () => { s.current--; save(); render(); };
+                              $("sdl-next").onclick = () => { s.current++; save(); render(); };
+                              if ($("sdl-undo")) $("sdl-undo").onclick = () => { delete s.done[i]; save(); render(); };
+                              if ($("sdl-did")) $("sdl-did").onclick = () => {
+                                s.done[i] = true;
+                                if (n() < 7) { const k = HABITS.findIndex((_, x) => !s.done[x] && x > i); s.current = k === -1 ? HABITS.findIndex((_, x) => !s.done[x]) : k; }
+                                save(); render();
+                              };
+                            }
+
+                            function finish() {
+                              const f = $("sdl-finish");
+                              if (n() < 7) { f.classList.add("sdl-hide"); $("sdl-card").classList.remove("sdl-hide"); return; }
+                              $("sdl-card").classList.add("sdl-hide");
+                              f.classList.remove("sdl-hide");
+                              f.innerHTML = `<div class="sdl-card"><p class="sdl-eyebrow">All seven done</p><h4>You led this week.</h4>
+                                <p>Seven small choices, each one yours. None of them needed a title or a position, just a decision to act. Here's what you chose:</p>
+                                <ul>${HABITS.map((h, i) => `<li><strong>${h.name}:</strong> ${h.options[s.picks[i]].title}</li>`).join("")}</ul>
+                                <p>Pick the one that mattered most and do it again next week.</p></div>`;
+                            }
+
+                            function render() { progress(); card(); finish(); }
+                            $("sdl-reset").onclick = () => { s = { current: 0, picks: {}, done: {} }; save(); render(); };
+                            render();
+                            })();
+                            </script>
+                            </section>
+                            <!-- ===== end of The 7-Day Leader widget ===== -->
+                            <!-- Project Card 2: SQL database-->
                             <div class="card overflow-hidden shadow rounded-4 border-0">
-                                <div class="card-body p-0">
-                                    <div class="d-flex align-items-center">
-                                        <div class="p-5">
-                                            <h2 class="fw-bolder">Project Name 2</h2>
-                                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius at enim eum illum aperiam placeat esse? Mollitia omnis minima saepe recusandae libero, iste ad asperiores! Explicabo commodi quo itaque! Ipsam!</p>
-                                        </div>
-                                        <img class="img-fluid" src="https://dummyimage.com/300x400/343a40/6c757d" alt="..." />
-                                    </div>
+                                <div class="card-body p-5">
+                                    <p class="text-uppercase small fw-bolder text-muted mb-1">Data project</p>
+                                    <h2 class="fw-bolder">Job Postings Database</h2>
+                                    <p class="mb-0">A relational SQL database I designed to organize job postings. It links companies, their open positions, and the benefits each posting offers, so you can ask practical questions like which companies offer the strongest benefits for a given role. I planned the structure with an entity-relationship diagram before writing the queries.</p>
                                 </div>
                             </div>
                         </div>
@@ -71,7 +221,7 @@
                 </div>
             </section>
             <!-- Call to action section-->
-            <section class="py-5 bg-gradient-primary-to-secondary text-white">
+            <section class="py-5 gradient-background text-white">
                 <div class="container px-5 my-5">
                     <div class="text-center">
                         <h2 class="display-4 fw-bolder mb-4">Let's build something together</h2>
@@ -84,13 +234,9 @@
         <footer class="bg-white py-4 mt-auto">
             <div class="container px-5">
                 <div class="row align-items-center justify-content-between flex-column flex-sm-row">
-                    <div class="col-auto"><div class="small m-0">Copyright &copy; Your Website 2023</div></div>
+                    <div class="col-auto"><div class="small m-0">Copyright &copy; Ezra Jamison 2026</div></div>
                     <div class="col-auto">
-                        <a class="small" href="#!">Privacy</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="#!">Terms</a>
-                        <span class="mx-1">&middot;</span>
-                        <a class="small" href="#!">Contact</a>
+                        <a class="small" href="contact.html">Contact</a>
                     </div>
                 </div>
             </div>
