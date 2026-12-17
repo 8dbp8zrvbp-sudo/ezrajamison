@@ -20,3 +20,18 @@ div {
     margin-right: 20px;
 
 }
+
+/* Small, quiet credit line under the mountain banner */
+.banner-credit {
+    font-size: 11px;
+    color: #6b8a83;
+    text-align: right;
+    margin: 2px 12px 0;
+}
+.banner-credit a {
+    color: inherit;
+    text-decoration: none;
+}
+.banner-credit a:hover {
+    text-decoration: underline;
+}
