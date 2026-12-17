@@ -1,0 +1,22 @@
+:root{
+background-image: url(../assets/scratch-bg.jpg);
+background-size: cover;
+
+}
+body{
+    font-family: sans-serif;
+}
+
+h4{
+    color: darkslategrey;
+}
+
+h1 {
+    font-weight: bolder;
+}
+div {
+    Margin: 10px;
+    margin-left: 20px;
+    margin-right: 20px;
+
+}

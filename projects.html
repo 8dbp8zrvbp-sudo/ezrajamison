@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="Projects by Ezra Jamison, including the 7-Day Leader and a SQL job postings database." />
+        <meta name="description" content="Projects by Ezra Jamison, including the 7 Habits Challenge web app and a custom Claude skill." />
         <meta name="author" content="Ezra Jamison" />
         <title>Projects | Ezra Jamison</title>
         <!-- Favicon-->
@@ -43,9 +43,8 @@
                     </div>
                     <div class="row gx-5 justify-content-center">
                         <div class="col-lg-11 col-xl-9 col-xxl-8">
-                            <!-- Project: The 7-Day Leader (interactive widget)-->
-                            <!-- ===== The 7-Day Leader widget: paste this whole block into projects.html where you want it to appear ===== -->
-                            <section id="sdl" class="sdl">
+                            <!-- Project app: 7 Habits Challenge (interactive web app)-->
+                                                        <section id="sdl" class="sdl">
                             <style>
                               /* Everything is scoped to #sdl so it won't clash with Bootstrap. Change --sdl-accent to your one site color. */
                               #sdl { --sdl-accent: #1B2A4A; --sdl-line: #e4e4e4; --sdl-soft: #f6f6f4; --sdl-muted: #666;
@@ -58,6 +57,7 @@
                               #sdl h4 { font-size: 1.2rem; }
                               #sdl p { margin: 0 0 12px; }
                               #sdl .sdl-lede { color: #333; }
+                              #sdl .sdl-how { font-size: .92rem; color: #444; background: var(--sdl-soft); padding: 12px 14px; border-radius: 6px; }
                               #sdl .sdl-progress { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 22px; align-items: center; }
                               #sdl .sdl-dot { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--sdl-line); background: #fff;
                                               font-weight: 600; font-size: .85rem; color: var(--sdl-muted); cursor: pointer; padding: 0; }
@@ -88,9 +88,10 @@
                             </style>
 
                               <div class="sdl-box">
-                                <p class="sdl-eyebrow">Interactive project</p>
-                                <h3>The 7-Day Leader</h3>
+                                <p class="sdl-eyebrow">Project app · Web app built with AI</p>
+                                <h3>7 Habits Challenge</h3>
                                 <p class="sdl-lede">Seven habits, one small step each. Pick where you want to grow, try the challenge, and check it off. Most change starts smaller than we expect.</p>
+                                <p class="sdl-how"><strong>How it works:</strong> choose a habit from the numbered circles, pick the option that fits you, read your challenge, and click <em>I did it</em>. The circles fill in as you finish each habit, and your progress saves in your browser. I built it with AI in HTML, CSS and JavaScript, then rewrote the challenges and styling myself.</p>
                                 <div class="sdl-progress" id="sdl-progress"></div>
                                 <div class="sdl-card" id="sdl-card" aria-live="polite"></div>
                                 <div class="sdl-finish sdl-hide" id="sdl-finish"></div>
@@ -207,13 +208,19 @@
                             })();
                             </script>
                             </section>
-                            <!-- ===== end of The 7-Day Leader widget ===== -->
-                            <!-- Project Card 2: SQL database-->
+                            <!-- ===== end of project app ===== -->
+                            <!-- Project 2: Claude skill-->
                             <div class="card overflow-hidden shadow rounded-4 border-0">
-                                <div class="card-body p-5">
-                                    <p class="text-uppercase small fw-bolder text-muted mb-1">Data project</p>
-                                    <h2 class="fw-bolder">Job Postings Database</h2>
-                                    <p class="mb-0">A relational SQL database I designed to organize job postings. It links companies, their open positions, and the benefits each posting offers, so you can ask practical questions like which companies offer the strongest benefits for a given role. I planned the structure with an entity-relationship diagram before writing the queries.</p>
+                                <div class="card-body p-0">
+                                    <div class="d-flex flex-column flex-md-row align-items-stretch">
+                                        <div class="p-5">
+                                            <p class="text-uppercase small fw-bolder text-muted mb-1">Custom Claude skill</p>
+                                            <h2 class="fw-bolder">/get: Study Notes on Demand</h2>
+                                            <p>A skill I wrote that teaches Claude a repeatable study workflow. I type <code>/get</code> with a course and an exam, like <code>/get ACC 200 midterm 2</code>, and Claude gathers the material from Canvas and MyEducator and turns it into focused study notes.</p>
+                                            <p class="mb-0">It's my starting point for building AI study tools that help other students learn, not just me.</p>
+                                        </div>
+                                        <img class="img-fluid" style="object-fit: cover; max-width: 300px; min-height: 100%;" src="https://images.unsplash.com/photo-1507537362848-9c7e70b7b5c1?fm=jpg&amp;q=60&amp;w=900&amp;auto=format&amp;fit=crop" alt="Two people in conversation at a table" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
